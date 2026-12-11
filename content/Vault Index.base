@@ -1,0 +1,58 @@
+filters: file.ext == "md" && !file.inFolder("_Templates")
+formulas:
+  status_badge: if(status == "published", "✅ Publicat", "🚧 Ciornă")
+properties:
+  note.type:
+    displayName: Tip
+  note.category:
+    displayName: Categorie
+  note.status:
+    displayName: Status
+  note.publish:
+    displayName: Publicabil
+  note.summary:
+    displayName: Rezumat
+  formula.status_badge:
+    displayName: Stare
+views:
+  - type: table
+    name: Toate Ghidurile
+    groupBy:
+      property: category
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - category
+      - formula.status_badge
+      - publish
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Publicate
+    filters: publish == true
+    order:
+      - file.name
+      - type
+      - category
+      - summary
+    sort:
+      - property: category
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: cards
+    name: Carduri Domenii
+    groupBy:
+      property: category
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - formula.status_badge
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC

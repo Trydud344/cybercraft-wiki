@@ -1,0 +1,31 @@
+filters: file.inFolder("Termeni")
+properties:
+  note.category:
+    displayName: Categorie
+  note.aliases:
+    displayName: Sinonime / Acronime
+  note.summary:
+    displayName: Definiție scurtă
+views:
+  - type: table
+    name: Glosar A-Z
+    order:
+      - file.name
+      - category
+      - aliases
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Pe Categorii
+    groupBy:
+      property: category
+      direction: ASC
+    order:
+      - file.name
+      - aliases
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC

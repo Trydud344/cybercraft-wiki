@@ -1,0 +1,33 @@
+filters: status == "draft" && !file.inFolder("_Templates")
+properties:
+  note.category:
+    displayName: Categorie
+  note.status:
+    displayName: Status
+  note.publish:
+    displayName: Publicabil
+  note.summary:
+    displayName: Ce trebuie completat
+views:
+  - type: table
+    name: Ciorne de completat
+    order:
+      - file.name
+      - category
+      - status
+      - publish
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: list
+    name: Pe Categorii
+    groupBy:
+      property: category
+      direction: ASC
+    order:
+      - file.name
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC

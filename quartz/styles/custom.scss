@@ -1,0 +1,40 @@
+@use "./variables.scss" as *;
+
+// CyberCraft Wiki custom styling (Colegiul Tehnic „Edmond Nicolau”, Focșani)
+
+// Light / dark image toggling for motor curve charts and theme-specific logos
+:root[saved-theme="light"] {
+  img[src*="motor-curve-dark"],
+  img[src*="cybercraft_dark"] {
+    display: none !important;
+  }
+}
+
+:root[saved-theme="dark"] {
+  img[src*="motor-curve-light"],
+  img[src*="cybercraft_light"] {
+    display: none !important;
+  }
+
+  // Subtle CyberCraft electric-blue glow on dark mode headings & tables
+  .page-title a {
+    color: #8cc4ff;
+    text-shadow: 0 0 18px rgba(31, 94, 255, 0.35);
+  }
+
+  table {
+    border-color: rgba(140, 180, 255, 0.16);
+  }
+}
+
+// Clean rounded tables matching Obsidian vault style
+.center table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.center table img {
+  display: block;
+  margin-inline: auto;
+  border-radius: 8px;
+}
